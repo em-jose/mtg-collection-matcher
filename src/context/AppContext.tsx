@@ -43,6 +43,7 @@ interface AppState {
   prices: Map<string, CardPrice>;
   pricesLoading: boolean;
   pricesProgress: { loaded: number; total: number };
+  pricesError: string | null;
 
   // Settings
   currency: Currency;
@@ -63,6 +64,7 @@ interface AppContextType extends AppState {
   setPrices: (prices: Map<string, CardPrice>) => void;
   setPricesLoading: (loading: boolean) => void;
   setPricesProgress: (progress: { loaded: number; total: number }) => void;
+  setPricesError: (error: string | null) => void;
   resetResults: () => void;
   resetAll: () => void;
   loadExampleData: () => void;
@@ -109,6 +111,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [prices, setPrices] = useState<Map<string, CardPrice>>(new Map());
   const [pricesLoading, setPricesLoading] = useState(false);
   const [pricesProgress, setPricesProgress] = useState({ loaded: 0, total: 0 });
+  const [pricesError, setPricesError] = useState<string | null>(null);
   const [currency, setCurrencyState] = useState<Currency>(() => {
     return (localStorage.getItem(STORAGE_KEY_CURRENCY) as Currency) || "eur";
   });
@@ -200,6 +203,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSharedCards([]);
     setCombinedMissing([]);
     setPrices(new Map());
+    setPricesError(null);
   }, [importCollection]);
 
   const runComparison = useCallback(() => {
@@ -230,6 +234,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSharedCards([]);
     setCombinedMissing([]);
     setPrices(new Map());
+    setPricesError(null);
   }, []);
 
   const resetAll = useCallback(() => {
@@ -240,6 +245,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSharedCards([]);
     setCombinedMissing([]);
     setPrices(new Map());
+    setPricesError(null);
     localStorage.removeItem(STORAGE_KEY_COLLECTION);
     localStorage.removeItem(STORAGE_KEY_DECKS);
   }, []);
@@ -262,6 +268,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         prices,
         pricesLoading,
         pricesProgress,
+        pricesError,
         currency,
         setCollectionText,
         importCollection,
@@ -273,6 +280,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setPrices,
         setPricesLoading,
         setPricesProgress,
+        setPricesError,
         resetResults,
         resetAll,
         loadExampleData,
