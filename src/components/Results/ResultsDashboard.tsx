@@ -16,6 +16,7 @@ export function ResultsDashboard() {
     prices,
     pricesLoading,
     pricesProgress,
+    pricesError,
     currency,
     setCurrency,
     collection,
@@ -35,7 +36,7 @@ export function ResultsDashboard() {
     }
     return Array.from(map.values());
   }, [results]);
-  useCardPrices(allDeckCards);
+  const { retry: retryPrices } = useCardPrices(allDeckCards);
 
   if (!results || results.length === 0) {
     return (
@@ -75,6 +76,19 @@ export function ResultsDashboard() {
           <CurrencySelector currency={currency} onChange={setCurrency} />
         </div>
       </div>
+
+      {/* Price loading error */}
+      {pricesError && (
+        <div className="flex items-center justify-between gap-4 bg-red-900/50 border border-red-700 text-red-300 rounded-xl px-4 py-3 text-sm">
+          <span>{pricesError}</span>
+          <button
+            onClick={retryPrices}
+            className="shrink-0 font-medium text-red-200 hover:text-white underline underline-offset-2"
+          >
+            Retry
+          </button>
+        </div>
+      )}
 
       {/* Deck results */}
       <div className="grid gap-4">
