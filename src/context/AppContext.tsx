@@ -1,7 +1,5 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useState,
   type ReactNode,
@@ -23,55 +21,11 @@ import {
   matchAllDecks,
 } from "@utils/deckMatcher";
 import { EXAMPLE_COLLECTION_DATA, EXAMPLE_DECKS_DATA } from "@data/exampleData";
+import { AppContext } from "@context/appContextValue";
 
 const STORAGE_KEY_COLLECTION = "mtg-collection";
 const STORAGE_KEY_DECKS = "mtg-decks";
 const STORAGE_KEY_CURRENCY = "mtg-currency";
-
-interface AppState {
-  // Input state
-  collectionText: string;
-  collection: UserCollection | null;
-  deckInputs: DeckInput[];
-
-  // Results state
-  results: DeckMatchResult[] | null;
-  sharedCards: SharedCard[];
-  combinedMissing: Card[];
-
-  // Prices
-  prices: Map<string, CardPrice>;
-  pricesLoading: boolean;
-  pricesProgress: { loaded: number; total: number };
-  pricesError: string | null;
-
-  // Settings
-  currency: Currency;
-}
-
-interface AppContextType extends AppState {
-  setCollectionText: (text: string) => void;
-  importCollection: (text: string) => void;
-  addDeckInput: () => void;
-  removeDeckInput: (id: string) => void;
-  updateDeckInput: (
-    id: string,
-    field: "name" | "content",
-    value: string,
-  ) => void;
-  runComparison: () => void;
-  setCurrency: (currency: Currency) => void;
-  setPrices: (prices: Map<string, CardPrice>) => void;
-  setPricesLoading: (loading: boolean) => void;
-  setPricesProgress: (progress: { loaded: number; total: number }) => void;
-  setPricesError: (error: string | null) => void;
-  resetResults: () => void;
-  resetAll: () => void;
-  loadExampleData: () => void;
-  canCompare: boolean;
-}
-
-const AppContext = createContext<AppContextType | null>(null);
 
 function generateDeckId(): string {
   return crypto.randomUUID();
@@ -290,12 +244,4 @@ export function AppProvider({ children }: { children: ReactNode }) {
       {children}
     </AppContext.Provider>
   );
-}
-
-export function useApp(): AppContextType {
-  const context = useContext(AppContext);
-  if (!context) {
-    throw new Error("useApp must be used within an AppProvider");
-  }
-  return context;
 }

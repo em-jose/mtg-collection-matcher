@@ -17,7 +17,7 @@ function parseTextCollection(text: string): Card[] {
     if (!trimmed || trimmed.startsWith('//') || trimmed.startsWith('#')) continue;
 
     // Match: optional quantity (with optional 'x'), then card name, then optional set in () or []
-    const match = trimmed.match(/^(\d+)x?\s+(.+?)(?:\s*[\(\[]([\w\d]+)[\)\]])?$/i);
+    const match = trimmed.match(/^(\d+)x?\s+(.+?)(?:\s*[([]([\w\d]+)[)\]])?$/i);
     if (match) {
       const quantity = parseInt(match[1], 10);
       const name = match[2].trim();

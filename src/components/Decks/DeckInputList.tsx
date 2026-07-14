@@ -1,4 +1,4 @@
-import { useApp } from "@context/AppContext";
+import { useApp } from "@hooks/useApp";
 import { DeckInput } from "@components/Decks/DeckInput";
 
 export function DeckInputList() {

@@ -106,7 +106,7 @@ function addToSection(card: Card, section: Section, mainboard: Card[], sideboard
  * Parse a single card line: "4 Lightning Bolt", "4x Lightning Bolt (M21)", etc.
  */
 function parseCardLine(line: string): Card | null {
-  const match = line.match(/^(\d+)x?\s+(.+?)(?:\s*[\(\[]([\w\d]+)[\)\]])?$/i);
+  const match = line.match(/^(\d+)x?\s+(.+?)(?:\s*[([]([\w\d]+)[)\]])?$/i);
   if (!match) return null;
 
   const quantity = parseInt(match[1], 10);

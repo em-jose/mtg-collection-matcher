@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Card } from '@types';
 import { fetchCardPrices } from '@services/scryfallApi';
-import { useApp } from '@context/AppContext';
+import { useApp } from "@hooks/useApp";
 
 /**
  * Hook that fetches prices from Scryfall for the given cards.
