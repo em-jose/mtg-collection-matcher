@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useApp } from "@context/AppContext";
+import { useApp } from "@hooks/useApp";
 
 export function CollectionInput() {
   const { collectionText, importCollection, collection } = useApp();

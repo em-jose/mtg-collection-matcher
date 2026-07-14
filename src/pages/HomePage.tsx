@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { CollectionInput } from "@components/Collection/CollectionInput";
 import { DeckInputList } from "@components/Decks/DeckInputList";
 import { ConfirmModal } from "@components/ui/ConfirmModal";
-import { useApp } from "@context/AppContext";
+import { useApp } from "@hooks/useApp";
 
 export function HomePage() {
   const {

@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useApp } from "@context/AppContext";
+import { useApp } from "@hooks/useApp";
 import { useCardPrices } from "@hooks/useCardPrices";
 import { DeckResult } from "@components/Results/DeckResult";
 import { SharedCards } from "@components/Results/SharedCards";
