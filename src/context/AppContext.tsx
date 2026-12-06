@@ -20,7 +20,6 @@ import {
   findSharedCards,
   matchAllDecks,
 } from "@utils/deckMatcher";
-import { EXAMPLE_COLLECTION_DATA, EXAMPLE_DECKS_DATA } from "@data/exampleData";
 import { AppContext } from "@context/appContextValue";
 
 const STORAGE_KEY_COLLECTION = "mtg-collection";
@@ -144,7 +143,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  const loadExampleData = useCallback(() => {
+  // The example collection is a ~380 kB CSV: load it on demand as its own
+  // chunk instead of shipping it in the main bundle to every visitor.
+  const loadExampleData = useCallback(async () => {
+    const { EXAMPLE_COLLECTION_DATA, EXAMPLE_DECKS_DATA } =
+      await import("@data/exampleData");
     importCollection(EXAMPLE_COLLECTION_DATA);
     setDeckInputs(
       EXAMPLE_DECKS_DATA.map((deck) => ({
