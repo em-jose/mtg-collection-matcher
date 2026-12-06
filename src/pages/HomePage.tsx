@@ -36,7 +36,11 @@ export function HomePage() {
     deckInputs.some((d) => d.content.trim() || d.name.trim());
 
   return (
-    <div className="space-y-6 md:space-y-8">
+    // On md+ the page fills the viewport below the header (64px bar + 5px
+    // moulding) and main's 32px top padding, minus the bar's -32px bottom
+    // margin, so the action bar's mt-auto keeps it at the bottom even with
+    // little content; the footer then sits below the fold.
+    <div className="flex flex-col space-y-6 md:min-h-[calc(100svh-133px)] md:space-y-8">
       {/*
        * Hero: compact so the inputs start high on the first screen.
        * Level I ornament (skyline) on md+, type-only on mobile.
@@ -77,7 +81,7 @@ export function HomePage() {
        * Action bar: docked to the bottom of the viewport on md+ so the
        * actions are visible without scrolling; in normal flow on mobile.
        */}
-      <div className="z-30 mx-[calc(50%-50vw)] -mb-8 bg-obsidian-deep pb-[env(safe-area-inset-bottom,0px)] md:sticky md:bottom-0">
+      <div className="z-30 mx-[calc(50%-50vw)] -mb-8 bg-obsidian-deep pb-[env(safe-area-inset-bottom,0px)] md:sticky md:bottom-0 md:mt-auto">
         <div
           className="h-[5px] border-y border-brass-aged max-sm:h-px max-sm:border-b-0"
           aria-hidden="true"

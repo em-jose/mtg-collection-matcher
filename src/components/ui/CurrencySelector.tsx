@@ -5,32 +5,37 @@ interface CurrencySelectorProps {
   onChange: (currency: Currency) => void;
 }
 
+const OPTIONS: Currency[] = ["eur", "usd"];
+
+/** Two-position brass switch, like a teller's counter selector */
 export function CurrencySelector({
   currency,
   onChange,
 }: CurrencySelectorProps) {
   return (
-    <div className="inline-flex rounded-lg overflow-hidden border border-gray-600">
-      <button
-        onClick={() => onChange("eur")}
-        className={`px-3 py-1 text-sm font-medium transition-colors ${
-          currency === "eur"
-            ? "bg-amber-600 text-white"
-            : "bg-gray-800 text-gray-400 hover:text-gray-200"
-        }`}
-      >
-        EUR
-      </button>
-      <button
-        onClick={() => onChange("usd")}
-        className={`px-3 py-1 text-sm font-medium transition-colors ${
-          currency === "usd"
-            ? "bg-amber-600 text-white"
-            : "bg-gray-800 text-gray-400 hover:text-gray-200"
-        }`}
-      >
-        USD
-      </button>
+    <div
+      className="inline-flex border border-brass-aged bg-obsidian-deep p-0.5"
+      role="group"
+      aria-label="Currency"
+    >
+      {OPTIONS.map((option) => {
+        const active = currency === option;
+        return (
+          <button
+            key={option}
+            type="button"
+            onClick={() => onChange(option)}
+            aria-pressed={active}
+            className={`min-h-8 px-3 text-xs font-medium uppercase tracking-engraved transition-colors duration-200 ease-vault ${
+              active
+                ? "brass-plate"
+                : "text-ivory-veiled hover:text-brass-bright"
+            }`}
+          >
+            {option.toUpperCase()}
+          </button>
+        );
+      })}
     </div>
   );
 }

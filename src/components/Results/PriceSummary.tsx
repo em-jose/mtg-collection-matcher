@@ -1,14 +1,24 @@
 import type { DeckMatchResult, CardPrice, Currency } from "@types";
 import { calculateTotalPrice } from "@services/scryfallApi";
+import { Plaque } from "@components/ui/Plaque";
+import { LedgerRow } from "@components/ui/LedgerRow";
+import { Emblem } from "@components/ui/Emblem";
 
 interface PriceSummaryProps {
   results: DeckMatchResult[];
   prices: Map<string, CardPrice>;
   currency: Currency;
+  className?: string;
 }
 
-export function PriceSummary({ results, prices, currency }: PriceSummaryProps) {
-  const currencySymbol = currency === "eur" ? "\u20AC" : "$";
+/** The appraisal: cost to finish each deck, sealed with the house emblem */
+export function PriceSummary({
+  results,
+  prices,
+  currency,
+  className = "",
+}: PriceSummaryProps) {
+  const currencySymbol = currency === "eur" ? "€" : "$";
 
   const deckPrices = results.map((r) => ({
     name: r.deck.name,
@@ -20,31 +30,42 @@ export function PriceSummary({ results, prices, currency }: PriceSummaryProps) {
   if (totalPrice === 0) return null;
 
   return (
-    <div className="bg-linear-to-br from-gray-800/50 to-gray-900/50 border border-gray-700 rounded-xl p-5">
-      <h3 className="text-lg font-bold text-white mb-4">Price Summary</h3>
-
-      <div className="space-y-2">
-        {deckPrices.map((deck) => (
-          <div
-            key={deck.name}
-            className="flex items-center justify-between text-sm"
+    <Plaque
+      as="section"
+      aria-labelledby="price-summary-heading"
+      className={className}
+    >
+      <div className="mb-4 flex items-center gap-3">
+        <Emblem className="h-9 w-9 shrink-0 text-brass-aged" />
+        <div>
+          <p className="engraved text-brass">Appraisal</p>
+          <h3
+            id="price-summary-heading"
+            className="font-display text-2xl text-ivory"
           >
-            <span className="text-gray-400">{deck.name}</span>
-            <span className="text-gray-200 font-medium">
-              {currencySymbol}
-              {deck.price.toFixed(2)}
-            </span>
-          </div>
+            Price Summary
+          </h3>
+        </div>
+      </div>
+
+      <div>
+        {deckPrices.map((deck) => (
+          <LedgerRow
+            key={deck.name}
+            value={`${currencySymbol}${deck.price.toFixed(2)}`}
+          >
+            <span className="text-ivory-veiled">{deck.name}</span>
+          </LedgerRow>
         ))}
       </div>
 
-      <div className="mt-4 pt-4 border-t border-gray-700 flex items-center justify-between">
-        <span className="text-gray-300 font-semibold">Total</span>
-        <span className="text-2xl font-bold text-amber-500">
+      <div className="mt-4 flex items-end justify-between gap-4 border-t-[3px] border-double border-brass-aged pt-4">
+        <span className="font-display text-xl text-ivory">Total</span>
+        <span className="figures font-logo text-[2.75rem] leading-none text-brass-bright">
           {currencySymbol}
           {totalPrice.toFixed(2)}
         </span>
       </div>
-    </div>
+    </Plaque>
   );
 }

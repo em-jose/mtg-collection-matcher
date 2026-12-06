@@ -25,7 +25,7 @@ export function CardImage({ cardName, prices, children }: CardImageProps) {
   // Calculate position: show above if enough space, otherwise below
   const getStyle = (): React.CSSProperties => {
     if (!tooltip) return {};
-    const imgHeight = 500;
+    const imgHeight = 490;
     const showAbove = tooltip.y > imgHeight + 20;
 
     return {
@@ -53,12 +53,17 @@ export function CardImage({ cardName, prices, children }: CardImageProps) {
         imageUrl &&
         createPortal(
           <div style={getStyle()}>
-            <img
-              src={imageUrl}
-              alt={cardName}
-              style={{ width: "340px" }}
-              className="rounded-xl shadow-2xl shadow-black/50 border-2 border-gray-600"
-            />
+            {/* Brass mat: the card is presented like an item on a vault tray */}
+            <div className="border border-brass-aged bg-obsidian-deep p-2 shadow-[0_24px_48px_-16px_rgb(0_0_0/0.85)]">
+              <div className="border border-brass-line p-1.5">
+                <img
+                  src={imageUrl}
+                  alt={cardName}
+                  style={{ width: "320px" }}
+                  className="block rounded-[4.5%/3.2%]"
+                />
+              </div>
+            </div>
           </div>,
           document.body,
         )}

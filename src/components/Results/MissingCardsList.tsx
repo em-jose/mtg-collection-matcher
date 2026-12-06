@@ -2,17 +2,23 @@ import { useState } from "react";
 import type { Card, CardPrice, Currency } from "@types";
 import { calculateTotalPrice } from "@services/scryfallApi";
 import { CardImage } from "@components/ui/CardImage";
+import { Plaque } from "@components/ui/Plaque";
+import { Button } from "@components/ui/Button";
+import { LedgerRow } from "@components/ui/LedgerRow";
+import { SectionTitle } from "@components/ui/SectionTitle";
 
 interface MissingCardsListProps {
   cards: Card[];
   prices: Map<string, CardPrice>;
   currency: Currency;
+  className?: string;
 }
 
 export function MissingCardsList({
   cards,
   prices,
   currency,
+  className = "",
 }: MissingCardsListProps) {
   const [copied, setCopied] = useState(false);
   const totalPrice = calculateTotalPrice(cards, prices, currency);
@@ -40,34 +46,42 @@ export function MissingCardsList({
     }
   };
 
-  return (
-    <div className="bg-gray-800/50 border border-gray-700 rounded-xl p-5">
-      <div className="flex items-center justify-between mb-4">
-        <div>
-          <h3 className="text-lg font-bold text-white">All Missing Cards</h3>
-          <p className="text-sm text-gray-400 mt-1">
-            {cards.reduce((s, c) => s + c.quantity, 0)} cards total
-            {totalPrice > 0 && (
-              <span className="text-amber-500 ml-2">
-                {currencySymbol}
-                {totalPrice.toFixed(2)}
-              </span>
-            )}
-          </p>
-        </div>
-        <button
-          onClick={handleCopy}
-          className={`px-4 py-2 text-sm font-medium rounded-lg transition-all ${
-            copied
-              ? "bg-emerald-600 text-white"
-              : "bg-amber-600 hover:bg-amber-500 text-white"
-          }`}
-        >
-          {copied ? "Copied!" : "Copy to clipboard"}
-        </button>
-      </div>
+  const totalQty = cards.reduce((s, c) => s + c.quantity, 0);
 
-      <div className="bg-gray-900 rounded-lg p-4 max-h-80 overflow-y-auto font-mono text-sm">
+  return (
+    <Plaque
+      as="section"
+      aria-labelledby="missing-cards-heading"
+      className={className}
+    >
+      <SectionTitle
+        eyebrow="Acquisitions"
+        title="All Missing Cards"
+        id="missing-cards-heading"
+        className="mb-2"
+        aside={
+          <Button
+            size="sm"
+            variant={copied ? "secondary" : "primary"}
+            onClick={handleCopy}
+            className={copied ? "text-verdigris" : ""}
+          >
+            {copied ? "Copied!" : "Copy to clipboard"}
+          </Button>
+        }
+      />
+      <p className="figures mb-4 text-sm text-ivory-veiled">
+        {totalQty} cards total
+        {totalPrice > 0 && (
+          <span className="ml-2 text-brass-bright">
+            {currencySymbol}
+            {totalPrice.toFixed(2)}
+          </span>
+        )}
+      </p>
+
+      {/* Ledger well: two columns of entries on wide screens */}
+      <div className="max-h-96 overflow-y-auto border border-brass-line border-t-[3px] border-t-brass-aged border-double bg-obsidian-deep px-4 py-3 md:columns-2 md:gap-8">
         {cards.map((card) => {
           const price = prices.get(card.name.toLowerCase());
           const unitPrice = price
@@ -76,25 +90,24 @@ export function MissingCardsList({
               : price.eur
             : null;
           return (
-            <div
+            <LedgerRow
               key={card.name}
-              className="flex items-center justify-between py-0.5 text-gray-300"
+              quantity={card.quantity}
+              tone="missing"
+              className="break-inside-avoid"
+              value={
+                unitPrice
+                  ? `${currencySymbol}${(unitPrice * card.quantity).toFixed(2)}`
+                  : undefined
+              }
             >
               <CardImage cardName={card.name} prices={prices}>
-                <span className="cursor-help">
-                  {card.quantity} {card.name}
-                </span>
+                <span className="cursor-help">{card.name}</span>
               </CardImage>
-              {unitPrice && (
-                <span className="text-gray-500 ml-4">
-                  {currencySymbol}
-                  {(unitPrice * card.quantity).toFixed(2)}
-                </span>
-              )}
-            </div>
+            </LedgerRow>
           );
         })}
       </div>
-    </div>
+    </Plaque>
   );
 }

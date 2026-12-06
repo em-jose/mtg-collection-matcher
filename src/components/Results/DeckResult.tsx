@@ -3,6 +3,9 @@ import type { DeckMatchResult, CardPrice, Currency } from "@types";
 import { ProgressBar } from "@components/ui/ProgressBar";
 import { CardImage } from "@components/ui/CardImage";
 import { calculateTotalPrice } from "@services/scryfallApi";
+import { Plaque } from "@components/ui/Plaque";
+import { Button } from "@components/ui/Button";
+import { LedgerRow } from "@components/ui/LedgerRow";
 
 function useCopyToClipboard() {
   const [copied, setCopied] = useState(false);
@@ -49,78 +52,92 @@ export function DeckResult({ result, prices, currency }: DeckResultProps) {
     copy(text);
   };
 
+  const missingQty = result.missingCards.reduce((s, c) => s + c.quantity, 0);
+  const ownedQty = result.ownedCards.reduce((s, c) => s + c.quantity, 0);
+  const pctTone =
+    result.percentage >= 80
+      ? "text-verdigris"
+      : result.percentage >= 50
+        ? "text-brass-bright"
+        : "text-oxide";
+
   return (
-    <div className="bg-gray-800/50 border border-gray-700 rounded-xl overflow-hidden">
+    <Plaque as="article" contentClassName="">
       <button
+        type="button"
         onClick={() => setExpanded(!expanded)}
-        className="w-full text-left p-5 hover:bg-gray-800/80 transition-colors"
+        aria-expanded={expanded}
+        className="w-full cursor-pointer p-5 text-left transition-colors duration-200 ease-vault hover:bg-jade/30 sm:p-6"
       >
-        <div className="flex items-start justify-between mb-3">
-          <h3 className="text-lg font-bold text-white">{result.deck.name}</h3>
-          <span className="text-2xl font-bold text-amber-500">
+        <div className="mb-1 flex items-end justify-between gap-4">
+          <div className="min-w-0">
+            <p className="engraved text-brass">Commission</p>
+            <h3 className="font-display text-2xl text-ivory sm:text-[1.75rem]">
+              {result.deck.name}
+            </h3>
+          </div>
+          <span
+            className={`figures shrink-0 font-logo text-monument ${pctTone}`}
+          >
             {result.percentage}%
           </span>
         </div>
 
-        <ProgressBar percentage={result.percentage} className="mb-2" />
+        <ProgressBar
+          percentage={result.percentage}
+          label={`${result.deck.name} completion`}
+          className="mt-3 mb-3"
+        />
 
-        <div className="flex items-center justify-between text-sm">
-          <span className="text-gray-400">
+        <div className="figures flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
+          <span className="text-ivory-veiled">
             You have{" "}
-            <span className="text-white font-medium">{result.ownedCount}</span>{" "}
+            <span className="font-medium text-ivory">{result.ownedCount}</span>{" "}
             of{" "}
-            <span className="text-white font-medium">{result.totalCount}</span>{" "}
+            <span className="font-medium text-ivory">{result.totalCount}</span>{" "}
             cards
           </span>
           {missingPrice > 0 && (
-            <span className="text-red-400">
+            <span className="text-oxide">
               Missing: {currencySymbol}
               {missingPrice.toFixed(2)}
             </span>
           )}
         </div>
 
-        <div className="mt-2 flex items-center text-xs text-gray-500">
+        <div className="engraved mt-4 flex items-center gap-2 text-[0.6875rem] text-patina">
           <svg
-            className={`w-4 h-4 transition-transform ${expanded ? "rotate-180" : ""}`}
+            className={`h-3 w-3 transition-transform duration-200 ease-vault ${expanded ? "rotate-180" : ""}`}
             fill="none"
             stroke="currentColor"
-            viewBox="0 0 24 24"
+            viewBox="0 0 12 12"
+            aria-hidden="true"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 9l-7 7-7-7"
-            />
+            <path strokeWidth={1.5} d="M1 4l5 5 5-5" />
           </svg>
-          <span className="ml-1">{expanded ? "Hide" : "Show"} details</span>
+          <span>{expanded ? "Hide" : "Show"} details</span>
         </div>
       </button>
 
       {expanded && (
-        <div className="border-t border-gray-700 p-5 space-y-4">
+        <div className="grid gap-8 border-t border-brass-line p-5 sm:p-6 lg:grid-cols-2">
           {/* Missing cards */}
           {result.missingCards.length > 0 && (
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <h4 className="text-sm font-semibold text-red-400">
-                  Missing (
-                  {result.missingCards.reduce((s, c) => s + c.quantity, 0)}{" "}
-                  cards)
+            <section>
+              <div className="mb-3 flex min-h-10 items-center justify-between gap-3 border-b border-brass-line pb-2">
+                <h4 className="engraved text-oxide">
+                  Missing ({missingQty} cards)
                 </h4>
-                <button
+                <Button
+                  size="sm"
+                  variant={copied ? "quiet" : "secondary"}
                   onClick={handleCopyMissing}
-                  className={`px-3 py-1 text-xs font-medium rounded-lg transition-all ${
-                    copied
-                      ? "bg-emerald-600 text-white"
-                      : "bg-gray-700 hover:bg-gray-600 text-gray-300"
-                  }`}
+                  className={copied ? "text-verdigris" : ""}
                 >
                   {copied ? "Copied!" : "Copy missing"}
-                </button>
+                </Button>
               </div>
-              <div className="space-y-1">
+              <div>
                 {result.missingCards.map((card) => {
                   const price = prices.get(card.name.toLowerCase());
                   const unitPrice = price
@@ -129,59 +146,49 @@ export function DeckResult({ result, prices, currency }: DeckResultProps) {
                       : price.eur
                     : null;
                   return (
-                    <div
+                    <LedgerRow
                       key={card.name}
-                      className="flex items-center justify-between text-sm py-1 px-2 rounded hover:bg-gray-700/50"
+                      quantity={card.quantity}
+                      tone="missing"
+                      value={
+                        unitPrice
+                          ? `${currencySymbol}${(unitPrice * card.quantity).toFixed(2)}`
+                          : undefined
+                      }
                     >
                       <CardImage cardName={card.name} prices={prices}>
-                        <span className="text-gray-300 cursor-help">
-                          <span className="text-red-400 font-mono mr-2">
-                            {card.quantity}x
-                          </span>
-                          {card.name}
-                        </span>
+                        <span className="cursor-help">{card.name}</span>
                       </CardImage>
-                      {unitPrice && (
-                        <span className="text-gray-500 text-xs">
-                          {currencySymbol}
-                          {(unitPrice * card.quantity).toFixed(2)}
-                        </span>
-                      )}
-                    </div>
+                    </LedgerRow>
                   );
                 })}
               </div>
-            </div>
+            </section>
           )}
 
           {/* Owned cards */}
           {result.ownedCards.length > 0 && (
-            <div>
-              <h4 className="text-sm font-semibold text-emerald-400 mb-2">
-                Owned ({result.ownedCards.reduce((s, c) => s + c.quantity, 0)}{" "}
-                cards)
+            <section>
+              <h4 className="engraved mb-3 flex min-h-10 items-center border-b border-brass-line pb-2 text-verdigris">
+                Owned ({ownedQty} cards)
               </h4>
-              <div className="space-y-1">
+              <div>
                 {result.ownedCards.map((card) => (
-                  <div
+                  <LedgerRow
                     key={card.name}
-                    className="flex items-center text-sm py-1 px-2 rounded hover:bg-gray-700/50"
+                    quantity={card.quantity}
+                    tone="owned"
                   >
                     <CardImage cardName={card.name} prices={prices}>
-                      <span className="text-gray-400 cursor-help">
-                        <span className="text-emerald-400 font-mono mr-2">
-                          {card.quantity}x
-                        </span>
-                        {card.name}
-                      </span>
+                      <span className="cursor-help">{card.name}</span>
                     </CardImage>
-                  </div>
+                  </LedgerRow>
                 ))}
               </div>
-            </div>
+            </section>
           )}
         </div>
       )}
-    </div>
+    </Plaque>
   );
 }
