@@ -88,6 +88,38 @@ test.describe('Home Page', () => {
     // Back to 2 textareas
     await expect(page.locator('textarea')).toHaveCount(2);
   });
+
+  test('asks for confirmation before removing a deck with content', async ({ page }) => {
+    await page.getByRole('button', { name: /Add another deck/i }).click();
+    await page.locator('input[placeholder*="Deck name"]').first().fill('Mono Blue Terror');
+    await page.locator('textarea').nth(1).fill(monoBlueText);
+
+    // Clicking the X opens the dialog instead of removing straight away
+    await page.locator('button[title="Remove deck"]').first().click();
+    const dialog = page.getByRole('alertdialog', { name: /Remove this deck\?/i });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText('Mono Blue Terror');
+
+    // Cancel keeps the deck and its list
+    await dialog.getByRole('button', { name: /Keep deck/i }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('textarea')).toHaveCount(3);
+    await expect(page.locator('input[placeholder*="Deck name"]').first()).toHaveValue('Mono Blue Terror');
+
+    // Escape also cancels
+    await page.locator('button[title="Remove deck"]').first().click();
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('textarea')).toHaveCount(3);
+
+    // Confirming removes it
+    await page.locator('button[title="Remove deck"]').first().click();
+    await dialog.getByRole('button', { name: /Remove deck/i }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('textarea')).toHaveCount(2);
+    await expect(page.locator('input[placeholder*="Deck name"]').first()).toHaveValue('');
+  });
 });
 
 test.describe('Comparison Flow', () => {

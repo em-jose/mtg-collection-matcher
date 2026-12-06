@@ -1,6 +1,8 @@
+import { useRef, useState } from "react";
 import { useApp } from "@hooks/useApp";
 import type { DeckInput as DeckInputType } from "@types";
 import { Plaque } from "@components/ui/Plaque";
+import { ConfirmModal } from "@components/ui/ConfirmModal";
 import {
   textInputClass,
   textareaClass,
@@ -16,6 +18,29 @@ interface DeckInputProps {
 
 export function DeckInput({ deck, canRemove, index }: DeckInputProps) {
   const { updateDeckInput, removeDeckInput } = useApp();
+  const [confirmingRemoval, setConfirmingRemoval] = useState(false);
+  const removeButtonRef = useRef<HTMLButtonElement>(null);
+
+  const deckLabel =
+    deck.name.trim() ||
+    (index !== undefined ? `Deck ${toRoman(index)}` : "This deck");
+  const hasContent = Boolean(deck.name.trim() || deck.content.trim());
+
+  // Empty decks go straight away; anything typed asks first, since an
+  // accidental click on the X would otherwise discard the whole list.
+  const handleRemoveClick = () => {
+    if (hasContent) {
+      setConfirmingRemoval(true);
+    } else {
+      removeDeckInput(deck.id);
+    }
+  };
+
+  const handleCancelRemoval = () => {
+    setConfirmingRemoval(false);
+    // Return keyboard focus to the control that opened the dialog
+    removeButtonRef.current?.focus();
+  };
 
   return (
     <Plaque contentClassName="space-y-3 p-4 sm:p-5">
@@ -27,8 +52,9 @@ export function DeckInput({ deck, canRemove, index }: DeckInputProps) {
         )}
         {canRemove && (
           <button
+            ref={removeButtonRef}
             type="button"
-            onClick={() => removeDeckInput(deck.id)}
+            onClick={handleRemoveClick}
             className="-my-2 -mr-2 ml-auto flex h-11 w-11 items-center justify-center text-patina transition-colors hover:text-oxide"
             title="Remove deck"
             aria-label="Remove deck"
@@ -62,6 +88,16 @@ export function DeckInput({ deck, canRemove, index }: DeckInputProps) {
         placeholder={`Paste decklist here...\n\n4 Lightning Bolt\n4 Counterspell\n2 Snapcaster Mage\n\nSideboard\n2 Negate\n1 Dispel`}
         aria-label="Decklist"
         className={`${textareaClass} h-44`}
+      />
+
+      <ConfirmModal
+        open={confirmingRemoval}
+        title="Remove this deck?"
+        message={`"${deckLabel}" and its decklist will be removed from the comparison. This action cannot be undone.`}
+        confirmLabel="Remove deck"
+        cancelLabel="Keep deck"
+        onConfirm={() => removeDeckInput(deck.id)}
+        onCancel={handleCancelRemoval}
       />
     </Plaque>
   );
