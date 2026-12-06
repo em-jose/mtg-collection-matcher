@@ -1,5 +1,5 @@
 import type { Card, CardPrice } from '@types';
-import { cardNamesMatch } from '@utils/cardNormalizer';
+import { cardNamesMatch } from '../utils/cardNormalizer';
 
 const API_BASE = 'https://api.scryfall.com';
 const BATCH_SIZE = 75;
