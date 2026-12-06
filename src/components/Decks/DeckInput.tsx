@@ -1,53 +1,68 @@
 import { useApp } from "@hooks/useApp";
 import type { DeckInput as DeckInputType } from "@types";
+import { Plaque } from "@components/ui/Plaque";
+import {
+  textInputClass,
+  textareaClass,
+  toRoman,
+} from "@components/ui/fieldStyles";
 
 interface DeckInputProps {
   deck: DeckInputType;
   canRemove: boolean;
+  /** 1-based position, engraved as a Roman numeral */
+  index?: number;
 }
 
-export function DeckInput({ deck, canRemove }: DeckInputProps) {
+export function DeckInput({ deck, canRemove, index }: DeckInputProps) {
   const { updateDeckInput, removeDeckInput } = useApp();
 
   return (
-    <div className="bg-gray-800/50 border border-gray-700 rounded-lg p-4 space-y-3">
-      <div className="flex items-center gap-3">
-        <input
-          type="text"
-          value={deck.name}
-          onChange={(e) => updateDeckInput(deck.id, "name", e.target.value)}
-          placeholder="Deck name (optional)"
-          className="flex-1 bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500"
-        />
+    <Plaque contentClassName="space-y-3 p-4 sm:p-5">
+      <div className="flex items-center justify-between gap-3">
+        {index !== undefined && (
+          <span className="engraved text-brass">
+            Commission <span className="font-display">{toRoman(index)}</span>
+          </span>
+        )}
         {canRemove && (
           <button
+            type="button"
             onClick={() => removeDeckInput(deck.id)}
-            className="p-2 text-gray-500 hover:text-red-400 transition-colors rounded-lg hover:bg-gray-700"
+            className="-my-2 -mr-2 ml-auto flex h-11 w-11 items-center justify-center text-patina transition-colors hover:text-oxide"
             title="Remove deck"
+            aria-label="Remove deck"
           >
+            {/* Engraved saltire: two thin strokes, square caps */}
             <svg
-              className="w-5 h-5"
+              className="h-4 w-4"
               fill="none"
               stroke="currentColor"
-              viewBox="0 0 24 24"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
+              <path strokeWidth={1.5} d="M2 2l12 12M14 2L2 14" />
             </svg>
           </button>
         )}
       </div>
 
+      <input
+        type="text"
+        value={deck.name}
+        onChange={(e) => updateDeckInput(deck.id, "name", e.target.value)}
+        placeholder="Deck name (optional)"
+        aria-label="Deck name"
+        className={`${textInputClass} font-display text-lg`}
+      />
+
       <textarea
         value={deck.content}
         onChange={(e) => updateDeckInput(deck.id, "content", e.target.value)}
         placeholder={`Paste decklist here...\n\n4 Lightning Bolt\n4 Counterspell\n2 Snapcaster Mage\n\nSideboard\n2 Negate\n1 Dispel`}
-        className="w-full h-40 bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 resize-y font-mono"
+        aria-label="Decklist"
+        className={`${textareaClass} h-44`}
       />
-    </div>
+    </Plaque>
   );
 }

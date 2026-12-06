@@ -71,6 +71,8 @@
     color: var(--color-ivory);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    /* Full-bleed bands use 100vw, which includes the scrollbar */
+    overflow-x: clip;
     /* Vertical brass fluting, inspired by skyscraper pilasters */
     background-image: repeating-linear-gradient(
       90deg,
@@ -178,14 +180,24 @@
   );
 }
 
-/* Brushed-brass plate for primary actions (two-tone, no glow) */
+/*
+ * Brushed-brass plate for primary actions (two-tone, no glow).
+ * The gradient is twice the element's height: at rest the lower half shows;
+ * hover slides to the lighter upper half. Only background-position changes,
+ * so the transition is smooth (swapping gradient images cannot animate and
+ * flashes the transparent background-color for one frame).
+ */
 @utility brass-plate {
+  background-color: var(--color-brass);
   background-image: linear-gradient(
     180deg,
-    var(--color-brass-bright),
-    var(--color-brass) 55%,
+    #e2cc94,
+    var(--color-brass-bright) 50%,
+    var(--color-brass) 77%,
     #9a7e43
   );
+  background-size: 100% 200%;
+  background-position: 50% 100%;
   color: var(--color-obsidian-deep);
 }
 

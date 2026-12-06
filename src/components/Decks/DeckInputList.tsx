@@ -1,29 +1,39 @@
 import { useApp } from "@hooks/useApp";
 import { DeckInput } from "@components/Decks/DeckInput";
+import { Button } from "@components/ui/Button";
 
 export function DeckInputList() {
   const { deckInputs, addDeckInput } = useApp();
 
   return (
-    <div className="space-y-3">
-      <h2 className="text-lg font-semibold text-white">Decks to Build</h2>
+    <section className="space-y-4" aria-labelledby="decks-heading">
+      <div>
+        <p className="engraved text-brass">Commissions</p>
+        <h2 id="decks-heading" className="font-display text-2xl text-ivory">
+          Decks to Build
+        </h2>
+      </div>
 
       <div className="space-y-4">
-        {deckInputs.map((deck) => (
+        {deckInputs.map((deck, i) => (
           <DeckInput
             key={deck.id}
             deck={deck}
+            index={i + 1}
             canRemove={deckInputs.length > 1}
           />
         ))}
       </div>
 
-      <button
-        onClick={addDeckInput}
-        className="w-full py-3 border-2 border-dashed border-gray-600 hover:border-amber-500/50 rounded-lg text-gray-400 hover:text-amber-500 transition-colors text-sm font-medium"
-      >
-        + Add another deck
-      </button>
-    </div>
+      <Button onClick={addDeckInput} className="w-full">
+        <span
+          className="font-display text-base leading-none"
+          aria-hidden="true"
+        >
+          +
+        </span>
+        Add another deck
+      </Button>
+    </section>
   );
 }

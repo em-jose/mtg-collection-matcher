@@ -1,9 +1,10 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ComponentPropsWithRef } from "react";
 
 type ButtonVariant = "primary" | "secondary" | "danger" | "quiet";
 type ButtonSize = "sm" | "md" | "lg";
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+// React 19: `ref` is a regular prop, forwarded through the spread below
+interface ButtonProps extends ComponentPropsWithRef<"button"> {
   variant?: ButtonVariant;
   size?: ButtonSize;
 }
@@ -11,7 +12,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 // Engraved, tracked uppercase label shared by every variant
 const base =
   "inline-flex items-center justify-center gap-2 font-sans font-medium uppercase tracking-engraved " +
-  "transition-[background,color,box-shadow] duration-200 ease-vault cursor-pointer " +
+  "transition-[background-position,background-color,color,box-shadow] duration-200 ease-vault cursor-pointer " +
   "disabled:cursor-not-allowed";
 
 const sizes: Record<ButtonSize, string> = {
@@ -32,7 +33,7 @@ const sizes: Record<ButtonSize, string> = {
  */
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "notch-chamfer brass-plate hover:bg-none hover:bg-brass-bright " +
+    "notch-chamfer brass-plate enabled:hover:bg-top " +
     "focus-visible:shadow-[inset_0_0_0_2px_var(--color-obsidian-deep)] " +
     "disabled:bg-none disabled:bg-charcoal disabled:text-patina",
   secondary:

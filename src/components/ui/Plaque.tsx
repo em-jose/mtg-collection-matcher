@@ -1,6 +1,6 @@
-import type { ElementType, ReactNode } from "react";
+import type { ElementType, HTMLAttributes, ReactNode } from "react";
 
-interface PlaqueProps {
+interface PlaqueProps extends Omit<HTMLAttributes<HTMLElement>, "className"> {
   children: ReactNode;
   /** Element rendered as the outer frame */
   as?: ElementType;
@@ -25,6 +25,7 @@ export function Plaque({
   className = "",
   contentClassName = "p-5 sm:p-6",
   engraved = true,
+  ...rest
 }: PlaqueProps) {
   const notch = "notch-chamfer md:notch-step";
   const hairline = engraved
@@ -32,7 +33,7 @@ export function Plaque({
     : "";
 
   return (
-    <Tag className={`bg-brass-aged p-px ${notch} ${className}`}>
+    <Tag className={`bg-brass-aged p-px ${notch} ${className}`} {...rest}>
       <div
         className={`relative h-full marble ${notch} ${hairline} ${contentClassName}`}
       >

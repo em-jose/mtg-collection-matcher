@@ -1,4 +1,7 @@
 import { useEffect, useRef } from "react";
+import { Plaque } from "@components/ui/Plaque";
+import { Button } from "@components/ui/Button";
+import { DecoRule } from "@components/ui/DecoRule";
 
 interface ConfirmModalProps {
   open: boolean;
@@ -43,33 +46,39 @@ export function ConfirmModal({
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       onClick={onCancel}
     >
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+      {/* Backdrop: smoked glass, opaque enough to need no blur */}
+      <div className="absolute inset-0 bg-obsidian-deep/85" />
 
-      {/* Modal */}
-      <div
-        className="relative bg-gray-800 border border-gray-700 rounded-xl shadow-2xl max-w-md w-full p-6 space-y-4"
+      {/* Modal: a sealed notice on a brass-framed plaque */}
+      <Plaque
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="confirm-modal-title"
+        aria-describedby="confirm-modal-message"
+        className="relative w-full max-w-md"
+        contentClassName="space-y-5 p-6 sm:p-8 text-center"
         onClick={(e) => e.stopPropagation()}
       >
-        <h3 className="text-lg font-bold text-white">{title}</h3>
-        <p className="text-sm text-gray-400">{message}</p>
+        <h3
+          id="confirm-modal-title"
+          className="font-display text-2xl text-ivory"
+        >
+          {title}
+        </h3>
+        <DecoRule className="mx-auto max-w-48" />
+        <p id="confirm-modal-message" className="text-sm text-ivory-veiled">
+          {message}
+        </p>
 
-        <div className="flex justify-end gap-3 pt-2">
-          <button
-            ref={cancelRef}
-            onClick={onCancel}
-            className="px-4 py-2 text-sm font-medium text-gray-300 bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors"
-          >
+        <div className="flex flex-col-reverse justify-center gap-3 pt-2 sm:flex-row">
+          <Button ref={cancelRef} size="sm" onClick={onCancel}>
             {cancelLabel}
-          </button>
-          <button
-            onClick={onConfirm}
-            className="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-500 rounded-lg transition-colors"
-          >
+          </Button>
+          <Button variant="danger" size="sm" onClick={onConfirm}>
             {confirmLabel}
-          </button>
+          </Button>
         </div>
-      </div>
+      </Plaque>
     </div>
   );
 }

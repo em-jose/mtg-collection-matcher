@@ -7,7 +7,7 @@
  * render is deterministic (no hydration or snapshot drift).
  */
 
-const W = 1200;
+const W = 2600;
 const H = 320;
 
 type Point = [number, number];
@@ -72,7 +72,7 @@ function tower(
     crown = {
       x: cx,
       top: ys[2],
-      spire: ys[2] - h * 0.2,
+      spire: ys[2] - h * 0.1,
       chevrons: [1, 2, 3].map(
         (r) =>
           `M${cx - (half * r) / 3} ${ys[2]}L${cx} ${ys[2] - (h * 0.05 * r) / 3}L${cx + (half * r) / 3} ${ys[2]}`,
@@ -93,28 +93,34 @@ function tower(
 
 const CX = W / 2;
 
-const FAR: Tower[] = Array.from({ length: 9 }, (_, i) => {
-  const t = i / 8;
+/*
+ * The viewBox is very wide (2600 x 320) and rendered with "slice", so on
+ * screens up to ~2400px the drawing is scaled by height and only its sides
+ * are trimmed — the top is never cut. Heights are capped so the central
+ * spire tops out at ~77% of H, leaving an open band of sky above the city.
+ */
+const FAR: Tower[] = Array.from({ length: 17 }, (_, i) => {
+  const t = i / 16;
   const off = Math.abs(t - 0.5) * 2;
   return tower(
-    W * (t * 1.1 - 0.05),
-    84 + rnd() * 30,
-    H * (0.42 + (1 - off) * 0.2 + rnd() * 0.08),
+    W * (t * 1.04 - 0.02),
+    120 + rnd() * 40,
+    H * (0.32 + (1 - off) * 0.18 + rnd() * 0.06),
     "var(--color-marble)",
   );
 });
 
-const NEAR: Tower[] = [1, 2].flatMap((i) => {
-  const dx = W * (0.13 * i + 0.04);
-  const w = W * (0.09 - 0.012 * i) + 40;
-  const h = H * (0.62 - 0.11 * i);
+const NEAR: Tower[] = [1, 2, 3].flatMap((i) => {
+  const dx = 120 + i * 200;
+  const w = 200 - i * 15;
+  const h = H * (0.65 - 0.07 * i);
   return [
     tower(CX - dx, w, h, "var(--color-jade)"),
     tower(CX + dx, w, h, "var(--color-jade)"),
   ];
 });
 
-const CENTRAL = tower(CX, W * 0.11 + 50, H * 0.66, "var(--color-jade-bright)", true);
+const CENTRAL = tower(CX, 230, H * 0.7, "var(--color-jade-bright)", true);
 
 // Searchlight beams: [origin x offset, direction]
 const BEAMS: Array<[number, number]> = [
@@ -132,7 +138,11 @@ function TowerShape({ t }: { t: Tower }) {
         stroke="var(--color-brass-line)"
         strokeWidth="0.8"
       />
-      <polygon points={t.shade} fill="var(--color-obsidian-deep)" opacity="0.35" />
+      <polygon
+        points={t.shade}
+        fill="var(--color-obsidian-deep)"
+        opacity="0.35"
+      />
       {t.windows.map((w) => (
         <rect
           key={`${w.x}-${w.y}`}
@@ -184,21 +194,31 @@ export function Skyline({ className = "" }: SkylineProps) {
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="skyline-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="var(--color-obsidian)" />
-          <stop offset="1" stopColor="var(--color-marble)" />
-        </linearGradient>
         <linearGradient id="skyline-beam" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="var(--color-brass-bright)" stopOpacity="0.2" />
-          <stop offset="1" stopColor="var(--color-brass-bright)" stopOpacity="0" />
+          <stop
+            offset="0"
+            stopColor="var(--color-brass-bright)"
+            stopOpacity="0.2"
+          />
+          <stop
+            offset="1"
+            stopColor="var(--color-brass-bright)"
+            stopOpacity="0"
+          />
         </linearGradient>
         <linearGradient id="skyline-fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.4" stopColor="var(--color-obsidian)" stopOpacity="0" />
-          <stop offset="1" stopColor="var(--color-obsidian)" stopOpacity="0.97" />
+          <stop
+            offset="0.55"
+            stopColor="var(--color-obsidian)"
+            stopOpacity="0"
+          />
+          <stop
+            offset="1"
+            stopColor="var(--color-obsidian)"
+            stopOpacity="0.97"
+          />
         </linearGradient>
       </defs>
-
-      <rect width={W} height={H} fill="url(#skyline-sky)" />
 
       {BEAMS.map(([dx, dir], i) => {
         const x = CX + dx * W;
