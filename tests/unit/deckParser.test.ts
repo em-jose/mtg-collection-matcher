@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseDeck } from "../../src/services/deckParser";
+import { parseDeck, parseDeckInputs } from "../../src/services/deckParser";
 
 describe("deckParser", () => {
   it("parses a basic decklist with mainboard only", () => {
@@ -155,5 +155,32 @@ describe("deckParser", () => {
   it("uses default name if none provided", () => {
     const deck = parseDeck("4 Lightning Bolt", "5");
     expect(deck.name).toBe("Deck 5");
+  });
+});
+
+describe("parseDeckInputs", () => {
+  it("labels unnamed decks by position with Roman numerals", () => {
+    const decks = parseDeckInputs([
+      { id: "a", name: "", content: "4 Lightning Bolt" },
+      { id: "b", name: "Mono Red", content: "4 Goblin Guide" },
+      { id: "c", name: "   ", content: "4 Counterspell" },
+    ]);
+    expect(decks.map((d) => d.name)).toEqual(["Deck I", "Mono Red", "Deck III"]);
+    expect(decks.map((d) => d.id)).toEqual(["a", "b", "c"]);
+  });
+
+  it("skips empty inputs but keeps their position in the numbering", () => {
+    const decks = parseDeckInputs([
+      { id: "a", name: "", content: "  " },
+      { id: "b", name: "", content: "4 Lightning Bolt" },
+    ]);
+    expect(decks).toHaveLength(1);
+    expect(decks[0].name).toBe("Deck II");
+  });
+
+  it("never exposes the deck id in the fallback name", () => {
+    const id = "fe23f4f7-8721-40a1-8658-6c9367647700";
+    const [deck] = parseDeckInputs([{ id, name: "", content: "1 Sol Ring" }]);
+    expect(deck.name).not.toContain(id);
   });
 });

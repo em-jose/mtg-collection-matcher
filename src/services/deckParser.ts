@@ -1,4 +1,5 @@
-import type { Card, ParsedDeck } from '@types';
+import type { Card, DeckInput, ParsedDeck } from '@types';
+import { toRoman } from '../utils/roman';
 
 type Section = 'mainboard' | 'sideboard' | 'commander' | 'companion';
 
@@ -91,6 +92,19 @@ export function parseDeck(text: string, id: string, name?: string): ParsedDeck {
     sideboard,
     totalCards,
   };
+}
+
+/**
+ * Parse every non-empty deck input. Unnamed decks get the same positional
+ * label shown on the input page ("Deck I", "Deck II"...), where the position
+ * counts all inputs, including empty ones that are skipped here.
+ */
+export function parseDeckInputs(inputs: DeckInput[]): ParsedDeck[] {
+  return inputs.flatMap((input, index) => {
+    if (!input.content.trim()) return [];
+    const name = input.name.trim() || `Deck ${toRoman(index + 1)}`;
+    return [parseDeck(input.content, input.id, name)];
+  });
 }
 
 function addToSection(card: Card, section: Section, mainboard: Card[], sideboard: Card[]) {
