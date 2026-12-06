@@ -100,6 +100,23 @@
   }
 }
 
+/* ── Ornament animations ─────────────────────────────────────────────── */
+
+/* Slow searchlight sweep for the home skyline (disabled by reduced motion) */
+@keyframes searchlight {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+.skyline-beam {
+  transform-box: view-box;
+  animation: searchlight 14s ease-in-out infinite alternate;
+}
+
 /* ── Ornament utilities ──────────────────────────────────────────────── */
 
 /* Engraved label: tracked uppercase in the UI face */

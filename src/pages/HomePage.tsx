@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { CollectionInput } from "@components/Collection/CollectionInput";
 import { DeckInputList } from "@components/Decks/DeckInputList";
 import { ConfirmModal } from "@components/ui/ConfirmModal";
+import { DecoRule } from "@components/ui/DecoRule";
+import { Skyline } from "@components/ui/Skyline";
 import { useApp } from "@hooks/useApp";
 
 export function HomePage() {
@@ -34,14 +36,19 @@ export function HomePage() {
 
   return (
     <div className="space-y-8">
-      <div className="text-center py-6">
-        <h1 className="text-3xl sm:text-4xl font-bold text-white mb-3">
-          MTG Collection <span className="text-amber-500">Matcher</span>
-        </h1>
-        <p className="text-gray-400 max-w-2xl mx-auto">
-          Import your card collection and paste the decks you want to build.
-          We'll show you what you already have and what you're missing.
-        </p>
+      {/* Hero: level I ornament (skyline) on md+, type-only on mobile */}
+      <div className="relative -mx-4 -mt-8 overflow-hidden px-4 pt-10 pb-6 sm:-mx-6 sm:px-6 md:pt-40 lg:-mx-8 lg:px-8">
+        <Skyline className="absolute inset-0 hidden h-full w-full mask-[linear-gradient(90deg,transparent,black_10%,black_90%,transparent)] md:block" />
+        <div className="relative text-center">
+          <h1 className="mb-4 font-display text-4xl leading-tight tracking-inscription text-ivory sm:text-5xl lg:text-6xl">
+            MTG Collection <span className="text-brass-bright">Matcher</span>
+          </h1>
+          <p className="mx-auto max-w-2xl text-ivory-veiled">
+            Import your card collection and paste the decks you want to build.
+            We'll show you what you already have and what you're missing.
+          </p>
+          <DecoRule className="mx-auto mt-8 max-w-md" />
+        </div>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-8">
