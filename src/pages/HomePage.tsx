@@ -92,7 +92,10 @@ export function HomePage() {
        * Action bar: docked to the bottom of the viewport on md+ so the
        * actions are visible without scrolling; in normal flow on mobile.
        */}
-      <div className="z-30 mx-[calc(50%-50vw)] -mb-8 bg-obsidian-deep pb-[env(safe-area-inset-bottom,0px)] md:sticky md:bottom-0 md:mt-auto">
+      <div
+        data-guide-dock
+        className="z-30 mx-[calc(50%-50vw)] -mb-8 bg-obsidian-deep pb-[env(safe-area-inset-bottom,0px)] md:sticky md:bottom-0 md:mt-auto"
+      >
         <div
           className="h-[5px] border-y border-brass-aged max-sm:h-px max-sm:border-b-0"
           aria-hidden="true"
@@ -116,6 +119,7 @@ export function HomePage() {
             size="lg"
             onClick={handleCompare}
             disabled={!canCompare}
+            data-guide="compare"
           >
             Compare Collection
           </Button>

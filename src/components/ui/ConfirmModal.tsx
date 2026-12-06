@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { Plaque } from "@components/ui/Plaque";
 import { Button } from "@components/ui/Button";
 import { DecoRule } from "@components/ui/DecoRule";
@@ -41,7 +42,9 @@ export function ConfirmModal({
 
   if (!open) return null;
 
-  return (
+  // Portal to <body>: ancestors such as Plaque use clip-path, which would
+  // otherwise clip this fixed overlay along with their own content.
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       onClick={onCancel}
@@ -79,6 +82,7 @@ export function ConfirmModal({
           </Button>
         </div>
       </Plaque>
-    </div>
+    </div>,
+    document.body,
   );
 }

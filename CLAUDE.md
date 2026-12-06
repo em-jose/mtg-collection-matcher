@@ -46,9 +46,15 @@ Unit tests live in `tests/unit/**/*.test.{ts,tsx}` (Vitest + jsdom + Testing Lib
    - `fetchCardPrices` batches unique card names into groups of 75 (Scryfall's `/cards/collection` limit) with a 100ms delay between batches. Results key on lowercased card name.
    - `useCardPrices` is the hook components call to trigger fetching for a given card list, writing loaded/loading/progress back into `AppContext`.
 
-5. **Pages/components**: `HomePage` (collection + deck inputs) and `ResultsPage` (`ResultsDashboard` composing `DeckResult`, `SharedCards`, `MissingCardsList`, `PriceSummary`) under `src/pages`, routed via `react-router-dom` in `App.tsx`. Reusable primitives live in `src/components/ui/`.
+5. **Onboarding guide** (`src/utils/guide.ts`, `src/context/GuideContext.tsx`, `src/components/Guide/GuideTour.tsx`)
+   - On the first visit the home page asks whether to show a step-by-step guide; the choice and the current step persist in `localStorage` (`mtg-guide`), so it is only asked once. The header's "Guide" button restarts it.
+   - Steps are pure data in `guide.ts` (3 on the home page, 3 on the results page; the shared-cards step is skipped when there are none). Each step highlights the element marked `data-guide="<step id>"`; the home action bar is marked `data-guide-dock` so the card sits above it.
+   - The compare step has no "Next": reaching `/results` with results advances the guide.
+   - e2e: `tests/e2e/fixtures.ts` pre-declines the guide so its prompt never covers what a test clicks; `guide.spec.ts` uses plain Playwright to test the guide itself.
 
-6. **Example/test data**: `src/data/exampleData.ts` feeds the in-app "load example data" button; `src/data/fixtures/` holds real-format sample decklists/CSV used by e2e tests.
+6. **Pages/components**: `HomePage` (collection + deck inputs) and `ResultsPage` (`ResultsDashboard` composing `DeckResult`, `SharedCards`, `MissingCardsList`, `PriceSummary`) under `src/pages`, routed via `react-router-dom` in `App.tsx`. Reusable primitives live in `src/components/ui/`.
+
+7. **Example/test data**: `src/data/exampleData.ts` feeds the in-app "load example data" button; `src/data/fixtures/` holds real-format sample decklists/CSV used by e2e tests.
 
 ## Conventions
 
