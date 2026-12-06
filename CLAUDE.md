@@ -56,6 +56,17 @@ Unit tests live in `tests/unit/**/*.test.{ts,tsx}` (Vitest + jsdom + Testing Lib
 - Business logic (parsing, matching, normalization) is kept as pure, framework-free functions in `src/services/` and `src/utils/`, unit-tested directly — UI components stay thin wrappers around `AppContext` state.
 - React Compiler (babel-plugin-react-compiler via `@rolldown/plugin-babel`) is enabled in `vite.config.ts`, so manual memoization is generally unnecessary.
 
+## Design system (Neo-Deco)
+
+The UI follows an original Art Deco / retrofuturist identity ("the collector's vault"). All ornament is original SVG/CSS geometry — never add third-party images, icons or textures.
+
+- **Tokens** live in the `@theme` block of `src/index.css`. Colors are named after materials (`obsidian`, `marble`, `jade`, `brass`, `brass-bright`, `brass-aged`, `brass-line`, `ivory`, `ivory-veiled`, `patina`) plus semantic inks: `verdigris` (owned / ≥80%), `brass` (in progress), `oxide` on `burgundy` (missing / destructive), `petrol-ink` on `petrol` (shared / info). Do not use Tailwind's default palette (`gray-*`, `amber-*`…), rounded corners or glow shadows.
+- **Fonts** (SIL OFL 1.1, self-hosted via `@fontsource`, imported in `main.tsx`): `font-display` Marcellus for titles and deck names; `font-logo` Poiret One only for the logotype and figures ≥36px; `font-sans` IBM Plex Sans for everything else. Use the `figures` utility (tabular numerals) for quantities and prices.
+- **Utilities** in `index.css`: `engraved` (tracked uppercase labels), `notch-step` / `notch-chamfer` (corner cuts), `brass-plate` (primary action surface — animate it via `background-position` only), `marble`, `rule-double`.
+- **Primitives** in `src/components/ui/`: `Plaque` (brass-framed panel), `Button` (`primary` | `secondary` | `danger` | `quiet`), `DecoRule`, `SectionTitle`, `LedgerRow` (qty · name · dotted leader · value), `Emblem`, `Skyline`, `VaultDoor`, plus `fieldStyles.ts` for inputs. Compose these instead of styling new panels or buttons by hand.
+- **Responsive ornament** steps down with the viewport: stepped corners and double rules on md+, chamfers and single rules on mobile, skyline hidden below md.
+- **e2e selectors** depend on visible copy ("Compare Collection", "Show details", "You have N of M cards"…) and on the percentage being the only `%` text on the results page — keep both intact when restyling.
+
 ## Git
 
 - Do not add `Co-Authored-By` trailers (or any other Claude/AI attribution) to commit messages.

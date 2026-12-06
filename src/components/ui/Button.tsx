@@ -11,7 +11,7 @@ interface ButtonProps extends ComponentPropsWithRef<"button"> {
 
 // Engraved, tracked uppercase label shared by every variant
 const base =
-  "inline-flex items-center justify-center gap-2 font-sans font-medium uppercase tracking-engraved " +
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-sans font-medium uppercase tracking-engraved " +
   "transition-[background-position,background-color,color,box-shadow] duration-200 ease-vault cursor-pointer " +
   "disabled:cursor-not-allowed";
 
