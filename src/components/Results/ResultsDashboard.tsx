@@ -59,11 +59,11 @@ export function ResultsDashboard() {
 
   return (
     <div className="space-y-8">
-      {/* Statement header */}
+      {/* Results header */}
       <div className="space-y-5">
         <SectionTitle
           as="h2"
-          eyebrow="Statement"
+          eyebrow="Overview"
           title={<span className="text-3xl sm:text-4xl">Results</span>}
           aside={
             <div className="flex flex-wrap items-center gap-4">
@@ -119,7 +119,7 @@ export function ResultsDashboard() {
         <SharedCards sharedCards={sharedCards} prices={prices} />
       )}
 
-      {/* Appraisal beside the acquisitions list on large screens */}
+      {/* Price summary beside the missing cards list on large screens */}
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
         <PriceSummary
           results={results}

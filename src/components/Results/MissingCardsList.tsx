@@ -55,7 +55,7 @@ export function MissingCardsList({
       className={className}
     >
       <SectionTitle
-        eyebrow="Acquisitions"
+        eyebrow="To buy"
         title="All Missing Cards"
         id="missing-cards-heading"
         className="mb-2"

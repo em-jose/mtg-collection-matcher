@@ -38,7 +38,7 @@ export function PriceSummary({
       <div className="mb-4 flex items-center gap-3">
         <Emblem className="h-9 w-9 shrink-0 text-brass-aged" />
         <div>
-          <p className="engraved text-brass">Appraisal</p>
+          <p className="engraved text-brass">Cost</p>
           <h3
             id="price-summary-heading"
             className="font-display text-2xl text-ivory"

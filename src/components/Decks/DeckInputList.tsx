@@ -8,7 +8,7 @@ export function DeckInputList() {
   return (
     <section className="space-y-4" aria-labelledby="decks-heading">
       <div>
-        <p className="engraved text-brass">Commissions</p>
+        <p className="engraved text-brass">Decks you want</p>
         <h2 id="decks-heading" className="font-display text-2xl text-ivory">
           Decks to Build
         </h2>

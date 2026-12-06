@@ -22,7 +22,7 @@ export function DeckInput({ deck, canRemove, index }: DeckInputProps) {
       <div className="flex items-center justify-between gap-3">
         {index !== undefined && (
           <span className="engraved text-brass">
-            Commission <span className="font-display">{toRoman(index)}</span>
+            Deck <span className="font-display">{toRoman(index)}</span>
           </span>
         )}
         {canRemove && (

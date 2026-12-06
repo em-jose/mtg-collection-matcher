@@ -71,7 +71,7 @@ export function DeckResult({ result, prices, currency }: DeckResultProps) {
       >
         <div className="mb-1 flex items-end justify-between gap-4">
           <div className="min-w-0">
-            <p className="engraved text-brass">Commission</p>
+            <p className="engraved text-brass">Deck</p>
             <h3 className="font-display text-2xl text-ivory sm:text-[1.75rem]">
               {result.deck.name}
             </h3>

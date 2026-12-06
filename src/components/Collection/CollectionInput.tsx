@@ -31,7 +31,7 @@ export function CollectionInput() {
     <section className="space-y-4" aria-labelledby="collection-heading">
       <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
         <div>
-          <p className="engraved text-brass">Holdings</p>
+          <p className="engraved text-brass">Cards you own</p>
           <h2
             id="collection-heading"
             className="font-display text-2xl text-ivory"

@@ -12,7 +12,7 @@ export const textInputClass = `${field} min-h-11 px-3 py-2 text-[0.9375rem]`;
 
 export const textareaClass = `${field} figures px-4 py-3 text-[0.9375rem] leading-relaxed resize-y`;
 
-/** Engraved Roman numeral for ordinal labels (decks are "commissions") */
+/** Engraved Roman numeral for ordinal labels (Deck I, Deck II...) */
 export function toRoman(n: number): string {
   const table: Array<[number, string]> = [
     [1000, "M"],

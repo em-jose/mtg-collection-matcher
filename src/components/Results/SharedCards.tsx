@@ -17,7 +17,7 @@ export function SharedCards({ sharedCards, prices }: SharedCardsProps) {
   return (
     <Plaque as="section" aria-labelledby="shared-cards-heading">
       <SectionTitle
-        eyebrow="Contested"
+        eyebrow="Shared"
         title="Shared Cards Between Decks"
         id="shared-cards-heading"
         className="mb-5"
