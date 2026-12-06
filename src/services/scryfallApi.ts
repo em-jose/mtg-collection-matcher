@@ -1,4 +1,5 @@
 import type { Card, CardPrice } from '@types';
+import { cardNamesMatch } from '@utils/cardNormalizer';
 
 const API_BASE = 'https://api.scryfall.com';
 const BATCH_SIZE = 75;
@@ -8,7 +9,7 @@ interface ScryfallCardIdentifier {
   name: string;
 }
 
-interface ScryfallCard {
+export interface ScryfallCard {
   name: string;
   prices: {
     usd: string | null;
@@ -51,7 +52,9 @@ function getImageUrl(card: ScryfallCard): string | null {
  * Uses POST /cards/collection endpoint (max 75 cards per request).
  */
 async function fetchBatch(cardNames: string[]): Promise<Map<string, CardPrice>> {
-  const identifiers: ScryfallCardIdentifier[] = cardNames.map(name => ({ name }));
+  const identifiers: ScryfallCardIdentifier[] = cardNames.map(name => ({
+    name,
+  }));
 
   const response = await fetch(`${API_BASE}/cards/collection`, {
     method: 'POST',
@@ -64,15 +67,41 @@ async function fetchBatch(cardNames: string[]): Promise<Map<string, CardPrice>> 
   }
 
   const data: ScryfallCollectionResponse = await response.json();
-  const prices = new Map<string, CardPrice>();
+  return buildPriceMap(data.data, cardNames);
+}
 
-  for (const card of data.data) {
-    prices.set(card.name.toLowerCase(), {
+/**
+ * Index Scryfall results by lowercased card name.
+ *
+ * Scryfall always returns the full name of multi-faced cards
+ * ("Delver of Secrets // Insectile Aberration"), while decklists usually
+ * use only the front face ("Delver of Secrets"). Each result is stored
+ * under its full name and also under every requested name that refers to
+ * it (via cardNamesMatch), so lookups by the user's spelling succeed.
+ */
+export function buildPriceMap(
+  cards: ScryfallCard[],
+  requestedNames: string[]
+): Map<string, CardPrice> {
+  const prices = new Map<string, CardPrice>();
+  const entries: CardPrice[] = [];
+
+  for (const card of cards) {
+    const entry: CardPrice = {
       name: card.name,
       usd: card.prices.usd ? parseFloat(card.prices.usd) : null,
       eur: card.prices.eur ? parseFloat(card.prices.eur) : null,
       imageUrl: getImageUrl(card),
-    });
+    };
+    entries.push(entry);
+    prices.set(card.name.toLowerCase(), entry);
+  }
+
+  for (const requested of requestedNames) {
+    const key = requested.toLowerCase();
+    if (prices.has(key)) continue;
+    const match = entries.find(e => cardNamesMatch(requested, e.name));
+    if (match) prices.set(key, match);
   }
 
   return prices;
