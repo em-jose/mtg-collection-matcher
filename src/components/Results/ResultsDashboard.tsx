@@ -101,7 +101,7 @@ export function ResultsDashboard() {
       )}
 
       {/* Deck results */}
-      <div className="grid gap-6">
+      <div className="grid gap-6" data-guide="deck-results">
         {results
           .sort((a, b) => b.percentage - a.percentage)
           .map((result) => (
@@ -116,11 +116,16 @@ export function ResultsDashboard() {
 
       {/* Shared cards */}
       {sharedCards.length > 0 && (
-        <SharedCards sharedCards={sharedCards} prices={prices} />
+        <div data-guide="shared">
+          <SharedCards sharedCards={sharedCards} prices={prices} />
+        </div>
       )}
 
       {/* Price summary beside the missing cards list on large screens */}
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+      <div
+        className="flex flex-col gap-6 lg:flex-row lg:items-start"
+        data-guide="shopping"
+      >
         <PriceSummary
           results={results}
           prices={prices}

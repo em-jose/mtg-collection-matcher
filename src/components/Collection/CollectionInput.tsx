@@ -28,7 +28,11 @@ export function CollectionInput() {
   };
 
   return (
-    <section className="space-y-4" aria-labelledby="collection-heading">
+    <section
+      className="space-y-4"
+      aria-labelledby="collection-heading"
+      data-guide="collection"
+    >
       <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
         <div>
           <p className="engraved text-brass">Cards you own</p>
