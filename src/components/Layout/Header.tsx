@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Emblem } from "@components/ui/Emblem";
+import { useGuide } from "@hooks/useGuide";
 
 // Navigation reads like the floors of a building: I, II...
 const NAV = [
@@ -13,6 +14,7 @@ const NAV = [
  */
 export function Header() {
   const location = useLocation();
+  const { restart } = useGuide();
 
   return (
     <header className="sticky top-0 z-40 bg-obsidian-deep">
@@ -61,6 +63,23 @@ export function Header() {
                 </Link>
               );
             })}
+            {/* Restarts the step-by-step guide; "?" alone on small screens */}
+            <button
+              type="button"
+              onClick={restart}
+              aria-label="Show the step-by-step guide"
+              className="relative flex min-w-11 cursor-pointer items-center justify-center gap-2 px-3 text-xs font-medium uppercase tracking-engraved text-ivory-veiled transition-colors hover:text-ivory sm:px-4"
+            >
+              <span
+                className="flex h-5 w-5 items-center justify-center border border-brass-aged font-display text-xs tracking-normal text-brass"
+                aria-hidden="true"
+              >
+                ?
+              </span>
+              <span className="hidden sm:inline" aria-hidden="true">
+                Guide
+              </span>
+            </button>
           </nav>
         </div>
       </div>

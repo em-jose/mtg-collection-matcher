@@ -6,7 +6,11 @@ export function DeckInputList() {
   const { deckInputs, addDeckInput } = useApp();
 
   return (
-    <section className="space-y-4" aria-labelledby="decks-heading">
+    <section
+      className="space-y-4"
+      aria-labelledby="decks-heading"
+      data-guide="decks"
+    >
       <div>
         <p className="engraved text-brass">Decks you want</p>
         <h2 id="decks-heading" className="font-display text-2xl text-ivory">
