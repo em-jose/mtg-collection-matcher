@@ -1,1 +1,217 @@
 @import "tailwindcss";
+
+/*
+ * Neo-Deco design system — "The Collector's Vault"
+ *
+ * Tokens are named after architectural materials (marble, brass, ivory...).
+ * Names deliberately avoid Tailwind's default palette (emerald, rose, sky...)
+ * so existing utilities keep working while components are migrated.
+ *
+ * Fonts (all SIL OFL 1.1, self-hosted via @fontsource, imported in main.tsx):
+ *   - Marcellus    → titles, deck names, totals
+ *   - Poiret One   → logotype and monumental figures only (>= 36px)
+ *   - IBM Plex Sans → UI, data, card names, prices
+ */
+
+@theme {
+  /* ── Surfaces: obsidian and green marble ─────────────────────────── */
+  --color-obsidian-deep: #0b1413; /* wells, inputs, alternate bands */
+  --color-obsidian: #101c1b; /* page background */
+  --color-marble: #132a27; /* plaques (top of plaque gradient) */
+  --color-jade: #173b37; /* raised surface */
+  --color-jade-bright: #1f4a45; /* hover / highlighted surface */
+  --color-charcoal: #292a28; /* neutral surface */
+
+  /* ── Metals ─────────────────────────────────────────────────────── */
+  --color-brass: #b59652; /* accent, primary action, ornaments */
+  --color-brass-bright: #cdb274; /* figures, hover, emphasised text */
+  --color-brass-aged: #7e6838; /* borders, frames */
+  --color-brass-line: #5e4f2e; /* hairlines, dividers */
+
+  /* ── Inks ───────────────────────────────────────────────────────── */
+  --color-ivory: #e7dcc3; /* primary text */
+  --color-ivory-veiled: #bfb49c; /* secondary text */
+  --color-patina: #9b9a8b; /* tertiary text, metadata */
+
+  /* ── Semantic materials ─────────────────────────────────────────── */
+  --color-verdigris: #86b9a3; /* owned cards, deck >= 80% */
+  --color-verdigris-deep: #4f7062; /* owned borders */
+  --color-burgundy: #632f37; /* danger / missing surfaces */
+  --color-oxide: #d9939a; /* missing ink, destructive text */
+  --color-petrol: #283c4b; /* shared / info surfaces */
+  --color-petrol-ink: #8fb0c6; /* shared / info ink */
+
+  /* ── Typography ─────────────────────────────────────────────────── */
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Marcellus", "Iowan Old Style", Georgia, serif;
+  --font-logo: "Poiret One", "Marcellus", Georgia, serif;
+
+  /* Display scale: 13 · 15 · 16 · 20 · 28 · 40 · 56 (top three fluid) */
+  --text-plaque: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+  --text-plaque--line-height: 1.1;
+  --text-monument: clamp(2.75rem, 2rem + 3vw, 3.75rem);
+  --text-monument--line-height: 1;
+
+  /* Tracked capitals for engraved labels */
+  --tracking-engraved: 0.2em;
+  --tracking-inscription: 0.04em;
+
+  /* ── Motion ─────────────────────────────────────────────────────── */
+  --ease-vault: cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* ── Base layer ──────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    /* Full-bleed bands use 100vw, which includes the scrollbar */
+    overflow-x: clip;
+    /* Vertical brass fluting, inspired by skyscraper pilasters */
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0 46px,
+      rgb(181 150 82 / 0.035) 46px 47px
+    );
+  }
+
+  ::selection {
+    background-color: var(--color-brass);
+    color: var(--color-obsidian-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass-bright);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ── Ornament animations ─────────────────────────────────────────────── */
+
+/* Slow searchlight sweep for the home skyline (disabled by reduced motion) */
+@keyframes searchlight {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+.skyline-beam {
+  transform-box: view-box;
+  animation: searchlight 14s ease-in-out infinite alternate;
+}
+
+/* ── Ornament utilities ──────────────────────────────────────────────── */
+
+/* Engraved label: tracked uppercase in the UI face */
+@utility engraved {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-engraved);
+  text-transform: uppercase;
+}
+
+/* Quantities, prices, percentages: aligned lining figures */
+@utility figures {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/*
+ * Corner cuts. Stepped (ziggurat) corners on large screens, simple
+ * chamfer on small ones — ornament steps down with the viewport.
+ */
+@utility notch-step {
+  --n: 6px;
+  clip-path: polygon(
+    calc(var(--n) * 2) 0,
+    calc(100% - var(--n) * 2) 0,
+    calc(100% - var(--n) * 2) var(--n),
+    calc(100% - var(--n)) var(--n),
+    calc(100% - var(--n)) calc(var(--n) * 2),
+    100% calc(var(--n) * 2),
+    100% calc(100% - var(--n) * 2),
+    calc(100% - var(--n)) calc(100% - var(--n) * 2),
+    calc(100% - var(--n)) calc(100% - var(--n)),
+    calc(100% - var(--n) * 2) calc(100% - var(--n)),
+    calc(100% - var(--n) * 2) 100%,
+    calc(var(--n) * 2) 100%,
+    calc(var(--n) * 2) calc(100% - var(--n)),
+    var(--n) calc(100% - var(--n)),
+    var(--n) calc(100% - var(--n) * 2),
+    0 calc(100% - var(--n) * 2),
+    0 calc(var(--n) * 2),
+    var(--n) calc(var(--n) * 2),
+    var(--n) var(--n),
+    calc(var(--n) * 2) var(--n)
+  );
+}
+
+@utility notch-chamfer {
+  --n: 8px;
+  clip-path: polygon(
+    var(--n) 0,
+    calc(100% - var(--n)) 0,
+    100% var(--n),
+    100% calc(100% - var(--n)),
+    calc(100% - var(--n)) 100%,
+    var(--n) 100%,
+    0 calc(100% - var(--n)),
+    0 var(--n)
+  );
+}
+
+/*
+ * Brushed-brass plate for primary actions (two-tone, no glow).
+ * The gradient is twice the element's height: at rest the lower half shows;
+ * hover slides to the lighter upper half. Only background-position changes,
+ * so the transition is smooth (swapping gradient images cannot animate and
+ * flashes the transparent background-color for one frame).
+ */
+@utility brass-plate {
+  background-color: var(--color-brass);
+  background-image: linear-gradient(
+    180deg,
+    #e2cc94,
+    var(--color-brass-bright) 50%,
+    var(--color-brass) 77%,
+    #9a7e43
+  );
+  background-size: 100% 200%;
+  background-position: 50% 100%;
+  color: var(--color-obsidian-deep);
+}
+
+/* Marble plaque surface: emerald fading into obsidian */
+@utility marble {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-marble),
+    var(--color-obsidian-deep)
+  );
+}
+
+/* Double hairline rule used by section dividers */
+@utility rule-double {
+  height: 5px;
+  border-block: 1px solid var(--color-brass-aged);
+}

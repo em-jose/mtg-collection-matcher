@@ -3,6 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { CollectionInput } from "@components/Collection/CollectionInput";
 import { DeckInputList } from "@components/Decks/DeckInputList";
 import { ConfirmModal } from "@components/ui/ConfirmModal";
+import { DecoRule } from "@components/ui/DecoRule";
+import { Button } from "@components/ui/Button";
+import { Skyline } from "@components/ui/Skyline";
 import { useApp } from "@hooks/useApp";
 
 export function HomePage() {
@@ -33,15 +36,33 @@ export function HomePage() {
     deckInputs.some((d) => d.content.trim() || d.name.trim());
 
   return (
-    <div className="space-y-8">
-      <div className="text-center py-6">
-        <h1 className="text-3xl sm:text-4xl font-bold text-white mb-3">
-          MTG Collection <span className="text-amber-500">Matcher</span>
-        </h1>
-        <p className="text-gray-400 max-w-2xl mx-auto">
-          Import your card collection and paste the decks you want to build.
-          We'll show you what you already have and what you're missing.
-        </p>
+    // On md+ the page fills the viewport below the header (64px bar + 5px
+    // moulding) and main's 32px top padding, minus the bar's -32px bottom
+    // margin, so the action bar's mt-auto keeps it at the bottom even with
+    // little content; the footer then sits below the fold.
+    <div className="flex flex-col space-y-6 md:min-h-[calc(100svh-133px)] md:space-y-8">
+      {/*
+       * Hero: compact so the inputs start high on the first screen.
+       * Level I ornament (skyline) on md+, type-only on mobile.
+       */}
+      <div className="relative -mx-4 -mt-8 overflow-hidden px-4 pt-8 pb-2 sm:-mx-6 sm:px-6 md:pt-14 lg:-mx-8 lg:px-8">
+        {/* Night sky painted by the container; the city sits on its floor */}
+        <div
+          className="absolute inset-0 hidden bg-linear-to-b from-obsidian to-marble mask-[linear-gradient(90deg,transparent,black_10%,black_90%,transparent)] md:block"
+          aria-hidden="true"
+        >
+          <Skyline className="absolute inset-0 h-full w-full" />
+        </div>
+        <div className="relative text-center">
+          <h1 className="mb-2 font-display text-3xl leading-tight tracking-inscription text-ivory sm:text-4xl lg:text-5xl">
+            MTG Collection <span className="text-brass-bright">Matcher</span>
+          </h1>
+          <p className="mx-auto max-w-2xl text-sm text-ivory-veiled sm:text-base">
+            Import your card collection and paste the decks you want to build.
+            We'll show you what you already have and what you're missing.
+          </p>
+          <DecoRule className="mx-auto mt-5 max-w-md" />
+        </div>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-8">
@@ -56,34 +77,32 @@ export function HomePage() {
         </div>
       </div>
 
-      {/* Action buttons */}
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pb-8">
-        <button
-          onClick={loadExampleData}
-          className="px-6 py-3 text-sm font-medium bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 rounded-xl transition-all"
-        >
-          Load example data
-        </button>
+      {/*
+       * Action bar: docked to the bottom of the viewport on md+ so the
+       * actions are visible without scrolling; in normal flow on mobile.
+       */}
+      <div className="z-30 mx-[calc(50%-50vw)] -mb-8 bg-obsidian-deep pb-[env(safe-area-inset-bottom,0px)] md:sticky md:bottom-0 md:mt-auto">
+        <div
+          className="h-[5px] border-y border-brass-aged max-sm:h-px max-sm:border-b-0"
+          aria-hidden="true"
+        />
+        <div className="flex flex-col-reverse items-center justify-center gap-3 px-4 py-4 sm:flex-row sm:gap-4 sm:px-6 lg:px-8">
+          <Button onClick={loadExampleData}>Load example data</Button>
 
-        {hasData && (
-          <button
-            onClick={() => setShowResetModal(true)}
-            className="px-6 py-3 text-sm font-medium text-gray-400 hover:text-red-400 border border-gray-700 hover:border-red-500/50 rounded-xl transition-all"
+          {hasData && (
+            <Button variant="danger" onClick={() => setShowResetModal(true)}>
+              Reset all
+            </Button>
+          )}
+          <Button
+            variant="primary"
+            size="lg"
+            onClick={handleCompare}
+            disabled={!canCompare}
           >
-            Reset all
-          </button>
-        )}
-        <button
-          onClick={handleCompare}
-          disabled={!canCompare}
-          className={`px-8 py-3 text-lg font-semibold rounded-xl transition-all shadow-lg ${
-            canCompare
-              ? "bg-linear-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white shadow-amber-500/25 hover:shadow-amber-500/40 cursor-pointer"
-              : "bg-gray-700 text-gray-500 cursor-not-allowed shadow-none"
-          }`}
-        >
-          Compare Collection
-        </button>
+            Compare Collection
+          </Button>
+        </div>
       </div>
 
       <ConfirmModal
