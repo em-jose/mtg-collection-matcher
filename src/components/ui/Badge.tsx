@@ -1,14 +1,16 @@
 interface BadgeProps {
   children: React.ReactNode;
-  variant?: "default" | "success" | "warning" | "danger";
+  variant?: "default" | "success" | "warning" | "danger" | "info";
   className?: string;
 }
 
+// Engraved tag: square, hairline frame, ink matching its semantic material
 const variants = {
-  default: "bg-gray-700 text-gray-200",
-  success: "bg-emerald-900/50 text-emerald-300 border border-emerald-700",
-  warning: "bg-amber-900/50 text-amber-300 border border-amber-700",
-  danger: "bg-red-900/50 text-red-300 border border-red-700",
+  default: "text-ivory-veiled border-brass-line",
+  success: "text-verdigris border-verdigris-deep",
+  warning: "text-brass-bright border-brass-aged",
+  danger: "text-oxide border-burgundy",
+  info: "text-petrol-ink border-petrol",
 };
 
 export function Badge({
@@ -18,7 +20,7 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${variants[variant]} ${className}`}
+      className={`figures inline-flex items-center border px-2 py-0.5 text-[0.6875rem] font-medium uppercase tracking-[0.12em] ${variants[variant]} ${className}`}
     >
       {children}
     </span>
