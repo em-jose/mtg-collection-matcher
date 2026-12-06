@@ -14,7 +14,7 @@ import type {
   Currency,
 } from "@types";
 import { parseCollection } from "@services/collectionParser";
-import { parseDeck } from "@services/deckParser";
+import { parseDeckInputs } from "@services/deckParser";
 import {
   buildCombinedMissingList,
   findSharedCards,
@@ -98,9 +98,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       collection.cards.length > 0 &&
       deckInputs.some((d) => d.content.trim())
     ) {
-      const parsedDecks = deckInputs
-        .filter((d) => d.content.trim())
-        .map((d) => parseDeck(d.content, d.id, d.name || undefined));
+      const parsedDecks = parseDeckInputs(deckInputs);
 
       if (parsedDecks.length > 0) {
         const matchResults = matchAllDecks(parsedDecks, collection);
@@ -166,9 +164,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const runComparison = useCallback(() => {
     if (!collection) return;
 
-    const parsedDecks = deckInputs
-      .filter((d) => d.content.trim())
-      .map((d) => parseDeck(d.content, d.id, d.name || undefined));
+    const parsedDecks = parseDeckInputs(deckInputs);
 
     if (parsedDecks.length === 0) return;
 

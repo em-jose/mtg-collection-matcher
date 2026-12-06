@@ -1,11 +1,8 @@
 import { useApp } from "@hooks/useApp";
 import type { DeckInput as DeckInputType } from "@types";
 import { Plaque } from "@components/ui/Plaque";
-import {
-  textInputClass,
-  textareaClass,
-  toRoman,
-} from "@components/ui/fieldStyles";
+import { textInputClass, textareaClass } from "@components/ui/fieldStyles";
+import { toRoman } from "@utils/roman";
 
 interface DeckInputProps {
   deck: DeckInputType;
