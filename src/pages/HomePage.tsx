@@ -19,6 +19,17 @@ export function HomePage() {
   } = useApp();
   const navigate = useNavigate();
   const [showResetModal, setShowResetModal] = useState(false);
+  const [loadingExample, setLoadingExample] = useState(false);
+
+  // Example data is fetched on demand; disable the button meanwhile
+  const handleLoadExample = async () => {
+    setLoadingExample(true);
+    try {
+      await loadExampleData();
+    } finally {
+      setLoadingExample(false);
+    }
+  };
 
   const handleCompare = () => {
     runComparison();
@@ -87,7 +98,13 @@ export function HomePage() {
           aria-hidden="true"
         />
         <div className="flex flex-col-reverse items-center justify-center gap-3 px-4 py-4 sm:flex-row sm:gap-4 sm:px-6 lg:px-8">
-          <Button onClick={loadExampleData}>Load example data</Button>
+          <Button
+            onClick={handleLoadExample}
+            disabled={loadingExample}
+            aria-busy={loadingExample}
+          >
+            Load example data
+          </Button>
 
           {hasData && (
             <Button variant="danger" onClick={() => setShowResetModal(true)}>

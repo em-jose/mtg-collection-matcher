@@ -48,7 +48,7 @@ export interface AppContextType extends AppState {
   setPricesError: (error: string | null) => void;
   resetResults: () => void;
   resetAll: () => void;
-  loadExampleData: () => void;
+  loadExampleData: () => Promise<void>;
   canCompare: boolean;
 }
 
