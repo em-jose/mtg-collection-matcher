@@ -9,7 +9,7 @@ A powerful tool for Magic: The Gathering players to bridge the gap between their
 ![Playwright](https://img.shields.io/badge/Playwright-282120?style=for-the-badge&logo=playwright&logoColor=45ba4b)
 
 <div align="center">
-  <img src="docs/README_image_2.png" alt="App Screenshot 2" width="800" style="border-radius:5px;">
+  <img src="docs/README_image_2.png" alt="Results page: completion per deck, shared cards, price summary and missing cards" width="800" style="border-radius:5px;">
 </div>
 
 ---
